@@ -202,8 +202,8 @@
             <input 
               type="tel" 
               id="phoneInput" 
-              placeholder="9123456789"
-              maxlength="10"
+              placeholder="09123456789"
+              maxlength="11"
               inputmode="numeric"
             >
           </div>
@@ -307,10 +307,10 @@
 
         phoneForm.addEventListener('submit', async (e) => {
           e.preventDefault();
-          const phone = '0' + phoneInput.value.trim();
+          const phone = phoneInput.value.trim();
 
           if (!/^09\d{9}$/.test(phone)) {
-            showMessage('شماره موبایل باید 10 رقم (بدون صفر اول) باشد', 'error');
+            showMessage('شماره موبایل باید 11 رقم (با صفر اول) باشد', 'error');
             return;
           }
 
