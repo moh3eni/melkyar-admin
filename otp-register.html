@@ -257,7 +257,6 @@
       supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjYnpndWpwcXBzYnp2aXdldmxlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MDQzNTI3NTksImV4cCI6MjAxOTkyODc1OX0.zt2OlJGFVNFbJs8-sCXgI4IEW0O3r-9d3yXF6oLDJjA'
     };
 
-    // Supabase Client Initializer
     async function ensureSupabaseClient() {
       if (window.supabaseClient) return;
       
@@ -271,9 +270,6 @@
 
   <!-- OTP Register Script -->
   <script>
-    // js/customer-otp-register.js
-    // سیستم OTP برای ثبت‌نام مشتریان
-
     (function() {
       'use strict';
 
@@ -283,7 +279,6 @@
       let registeredPassword = '';
 
       async function initOTPRegister() {
-        // دریافت تنظیمات از ensureSupabaseClient
         try {
           await ensureSupabaseClient();
           const config = window.MELKYAR_CONFIG || {};
@@ -329,7 +324,11 @@
 
             if (data.success) {
               currentPhone = phone;
-              showMessage('کد تایید ارسال شد', 'success');
+              if (data.devCode) {
+                showMessage(`کد تایید: ${data.devCode}`, 'success');
+              } else {
+                showMessage(data.message || 'کد تایید ارسال شد', 'success');
+              }
               phoneForm.style.display = 'none';
               verifyForm.style.display = 'block';
               codeInput.focus();
@@ -375,7 +374,6 @@
               showMessage('ثبت‌نام با موفقیت انجام شد', 'success');
               registeredPassword = data.password;
               setTimeout(() => {
-                // ورود خودکار
                 if (window.supabaseClient) {
                   window.supabaseClient.auth.signInWithPassword({
                     email: `${currentPhone}@melkyar.local`,
@@ -406,7 +404,6 @@
         }
       }
 
-      // شروع خودکار
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initOTPRegister);
       } else {
